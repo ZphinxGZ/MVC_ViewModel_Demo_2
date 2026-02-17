@@ -1,0 +1,98 @@
+@{
+    @* var login = ViewBag.Login as ViewModelStudies.ViewModels.AccountViewModel;
+    var reg = ViewBag.Register as ViewModelStudies.ViewModels.AccountViewModel; *@
+
+    var login = ViewBag.LoginUsers as List<ViewModelStudies.ViewModels.AccountViewModel>;
+    var reg = ViewBag.RegisterUsers as List<ViewModelStudies.ViewModels.AccountViewModel>;
+}
+
+<h2>Account Tables</h2>
+
+<div class="row">
+
+    <!-- Login Users Table -->
+    <div class="col-md-6">
+        <h4>Login Users</h4>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>UserId</th>
+                    <th>Email</th>
+                    <th>Password</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            @if (login == null || login.Count == 0)
+            {
+                <tr>
+                    <td colspan="3" class="text-center">No data</td>
+                </tr>
+            }           
+            else
+            {
+                foreach (var u in login)
+                {
+                    <tr>
+                        <td>@u.UserId</td>
+                        <td>@u.Email</td>
+                        <td>@u.Password</td>
+                    </tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Register Users Table -->
+    <div class="col-md-6">
+        <h4>Register Users</h4>
+
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>UserId</th>
+                    <th>Email</th>
+                    <th>Password</th>
+                </tr>
+            </thead>
+
+            @* <tbody>
+            @if (reg == null)
+            {
+                <tr>
+                    <td colspan="3" class="text-center">No data</td>
+                </tr>
+            }
+            else
+            {
+                <tr>
+                    <td>@reg.UserId</td>
+                    <td>@reg.Email</td>
+                    <td>@reg.Password</td>
+                </tr>
+            }
+            </tbody> *@
+            <tbody>
+            @if (reg == null || reg.Count == 0)
+            {
+                <tr>
+                    <td colspan="3" class="text-center">No data</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var u in reg)
+                {
+                    <tr>
+                        <td>@u.UserId</td>
+                        <td>@u.Email</td>
+                        <td>@u.Password</td>
+                    </tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+</div>
